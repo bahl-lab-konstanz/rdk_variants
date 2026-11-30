@@ -33,6 +33,15 @@ class ConfigurationExperiment():
 
     COHERENCE_LIST = [0, 12.5, 25, 50, 100]  # tested coherence levels (N.B.: their interpretation changes across stimulus variants)
 
+    STIMULUS_LIST = [{"id": "CoherentDotsFrameBasedRedraw",
+                      "label": "Classic"},
+                      {"id": "CoherentDotsLifetimeBasedRedraw",
+                      "label": "Bahl"},
+                      {"id": "OpposingFractionDots",
+                      "label": "Opposing"},
+                      {"id": "RandomDirectionDots",
+                      "label": "RandomDir"},]
+
 class ConfigurationModel():
     # naming standard used by the DDM during fitting and simulation
     LABEL_LEFT_ANGLE  = 90   # degrees
