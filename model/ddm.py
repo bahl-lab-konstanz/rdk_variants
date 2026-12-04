@@ -174,7 +174,7 @@ class DDMstable(Model):
                 self.parameters.scaling_factor.value,
                 self.parameters.threshold.value,
                 self.parameters.noise_sigma.value,
-                self.parameters.noise_sigma_offset.value,
+                self.parameters.noise_sigma_ratio.value,
                 self.parameters.leak.value,
                 self.parameters.inactive_time.value,
                 self.parameters.residual_after_bout.value,
@@ -189,7 +189,7 @@ class DDMstable(Model):
             scaling_factor,
             threshold,
             noise_sigma,
-            noise_sigma_offset,
+            noise_sigma_ratio,
             leak,
             inactive_time,
             residual_after_bout,
@@ -206,7 +206,7 @@ class DDMstable(Model):
 
         time_last_bout = 0
         # Pre-draw all noise increments (Euler-Maruyama scaling by sqrt(dt)).
-        noise = np.random.normal(0, np.sqrt((noise_sigma_offset**2 + noise_amplitude * noise_sigma**2)/2) * np.sqrt(dt), len(input_signal))
+        noise = np.random.normal(0, noise_sigma * np.sqrt(1 - noise_sigma_ratio + noise_sigma_ratio * noise_amplitude) * np.sqrt(dt), len(input_signal))
         for i in range(1, len(input_signal)):
             dx = scaling_factor * np.sqrt(input_signal[i]) - leak * xs[i - 1]
 
@@ -247,7 +247,7 @@ class DDMstable(Model):
                 self.parameters.scaling_factor.value,
                 self.parameters.threshold.value,
                 self.parameters.noise_sigma.value,
-                self.parameters.noise_sigma_offset.value,
+                self.parameters.noise_sigma_ratio.value,
                 self.parameters.leak.value,
                 self.parameters.inactive_time.value,
                 self.parameters.residual_after_bout.value,
@@ -263,7 +263,7 @@ class DDMstable(Model):
             scaling_factor,
             threshold,
             noise_sigma,
-            noise_sigma_offset,
+            noise_sigma_ratio,
             leak,
             inactive_time,
             residual_after_bout,
@@ -283,7 +283,7 @@ class DDMstable(Model):
         time_list = np.full(int(duration_input_signal/dt), np.nan, dtype=np.float32)
 
         time_last_bout = 0
-        noise = np.random.normal(0, np.sqrt((noise_sigma_offset**2 + noise_amplitude * noise_sigma**2)/2) * np.sqrt(dt), int(duration_input_signal/dt))
+        noise = np.random.normal(0, noise_sigma * np.sqrt(1 - noise_sigma_ratio + noise_sigma_ratio * noise_amplitude) * np.sqrt(dt), int(duration_input_signal/dt))
         for t_i in range(0, int(duration_input_signal/dt)):
             dx = scaling_factor * np.sqrt(value_input_signal) - leak * xs_old
 

@@ -102,13 +102,13 @@ class ConfigurationModel():
          "mean": 0.5,
          "max": 1.0,
          "relevant_values": None},
-        # {"label": "noise_sigma_offset",
-        #  "label_show": "diffusion offset",
-        #  "example_value": 1,
-        #  "min": 0.0,
-        #  "mean": 2.5,
-        #  "max": 5.0,
-        #  "relevant_values": None},
+        {"label": "noise_sigma_offset",
+         "label_show": "diffusion offset",
+         "example_value": 1,
+         "min": 0.0,
+         "mean": 2.5,
+         "max": 5.0,
+         "relevant_values": None},
     ]
 
 class ConfigurationAnalysis():
